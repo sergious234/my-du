@@ -1,0 +1,19 @@
+[package]
+name = "my_du"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[profile.release]
+opt-level="z"
+debug=0
+strip="symbols"
+panic="abort"
+debug-assertions = false
+overflow-checks = false
+lto = true
+codegen-units=1
+
+[profile.release.package."*"]
+debug = 0
